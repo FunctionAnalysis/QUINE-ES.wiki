@@ -13,29 +13,21 @@ SWI-Prolog may be known as a theorem proof system to some, but also has strong a
 [SWI-Prolog Manual](http://www.swi-prolog.org/pldoc/doc_for?object=manual)
 [Official SWIPL Site](http://www.swi-prolog.org/)
 
-## Traditional QUINE programs
+### ## Traditional QUINE programs
 
 A traditional program in computer science known as a "quine" program is an empty program which simply replicates its own source code.  This application is not that form of program.
 
 # Overview of AI and Expert Systems
 Artificial intelligence applied to cyber security should not be a concern, as long as proper care is placed in writing and executing such an application.  The same can be said of any autonomous tool or application.  The use of the "intelligence" aspect in the form of an expert system assumes learning along with continued monitoring and decision making conducted by humans.
 
-## What an Expert System Does
+### What an Expert System Does
 
 An expert system (ES) relies on a knowledge based along with the ability to follow algorithms in "ïf-then" ruling structures to enable decision making at a level an expert in the field would decide upon.  This application maintains the rule structure and algorithms needed, but no knowledge base is provided, as the cyber security field is primarily seen as more of an "art" then science in that the context informs the decision made more than a set procedure to follow.
 
 
 # The intelligence of this QUINE
 
-This application, which shall now be referred to simply as QUINE, uses the ruling structure developed by Ivan Bratko for detecting broken fuses in a substation.  The adaptation of this rule set is directly applied to network monitoring and cyclic port forensics.
-
-## The code that learns
-
-Perhaps a predominant feature in any expert system is that it learns.  QUINE possess a feature to enable this in subsequent releases, and also create additions to the knowledge base deployed alongside the release.
-
-## The code that teaches
-
-Given the delicacy and potential for high-impact results in each decision made by practitioners of cyber security, it is strongly recommended not to let QUINE operate without a "hand at the helm" meaning a human should always be the final arbiter of an action proposed by QUINE.  
+This application, which shall now be referred to simply as QUINE, uses the ruling structure developed by Ivan Bratko for detecting broken fuses in a substation.  The adaptation of this rule set is directly applied to network monitoring and cyclic port forensics.  Perhaps a predominant feature in any expert system is that it learns.  QUINE possess a feature to enable this in subsequent releases, and also create additions to the knowledge base deployed alongside the release.  Given the delicacy and potential for high-impact results in each decision made by practitioners of cyber security, it is strongly recommended not to let QUINE operate without a "hand at the helm" meaning a human should always be the final arbiter of an action proposed by QUINE.  
 
 # Ok, so how does it work?
 ## This section discusses features of QUINE v1.0.1
