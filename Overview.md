@@ -41,6 +41,9 @@ The best first search script has a modification to enable network monitoring upo
     `expand(_,t(_,_,[]),_,_,never,_):-!.`
     `expand(_,Tree,Bound,Tree,no,_):-f(Tree,F),F>Bound.`
 
+![Port Argument](http://4.bp.blogspot.com/-c_U0HhSEibI/VnZLPC8XoZI/AAAAAAAAFJw/w1ZYwpENFh8/s1600/cyclic%2Bport%2Banalysis.png)
+
+![Port Bindings](http://4.bp.blogspot.com/-BIms9E6ECNc/VnZLQDcDJEI/AAAAAAAAFJ8/jjiB2lIBP8A/s1600/port%2Bbindings.png)
 
 The dynamic data exchange (DDE) feature within this software, in combination to the rules shown using best first search actively seeks vulnerabilities through port scans and communication protocols.  The principle factor of the software hinges upon the ability to monitor network communication based upon port access and network protocols. This comes from the use of “port” as a predication of several variables.
 
