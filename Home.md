@@ -24,21 +24,21 @@ The script for the facts in the knowledge base focus on ports and computers alon
 The best first search script has a modification to enable network monitoring upon completion, and therefore incorporates predicates for port scanning. The principle behind the best first search is that the search algorithms do not act traditionally but instead use approximations for the solution to allow faster calculations.
 
 
-`bagof(syn/ipa).`
-`goal(_):-goal(n).`
-`bestf(Vuln,Solution):-expand(Vuln,l(Vuln,0/0),9999,_,yes,Solution).`
-`bestf([T|_],F):-f(T,F).`
-`bestf([],9999).`
-`expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
-`expand(P,Tree,Bound,Tree1,Solved,Solution):-port(P),port(Tree|Bound|Tree1;Solved|Solution).`
-`expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
-`expand(P,l(N,F/G),Bound,Tree1,Solved,Sol):-F=<Bound,(bagof(M/C),(s(N,M,C) ,`
-			      `port(Member|Vuln),(~(Member|Vuln)->[M,P],Succ)),!,succlist(G,Succ,Ts),bestf(Ts,Fl),`
-		  `expand(P,t(N,Fl/G,Ts),Bound,Tree1,Solved,Sol);Solved=0).`
-`expand(P,t(N,F/G,[T|Ts]),Bound,Tree1,Solved,Sol):-F=<Bound,bestf(Ts,BF),input(Bound,BF,Bound1),`
-	`expand([N|P],T,Bound1,Tl,Solved1,Sol),continue(P,t(N,F/G,[Tl|Ts]),Bound,Tree1,Solved1,Solved,Sol).`
-`expand(_,t(_,_,[]),_,_,never,_):-!.`
-`expand(_,Tree,Bound,Tree,no,_):-f(Tree,F),F>Bound.`
+    `bagof(syn/ipa).`
+    `goal(_):-goal(n).`
+    `bestf(Vuln,Solution):-expand(Vuln,l(Vuln,0/0),9999,_,yes,Solution).`
+    `bestf([T|_],F):-f(T,F).`
+    `bestf([],9999).`
+    `expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
+    `expand(P,Tree,Bound,Tree1,Solved,Solution):-port(P),port(Tree|Bound|Tree1;Solved|Solution).`
+    `expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
+    `expand(P,l(N,F/G),Bound,Tree1,Solved,Sol):-F=<Bound,(bagof(M/C),(s(N,M,C) ,
+    port(Member|Vuln),(~(Member|Vuln)->[M,P],Succ)),!,succlist(G,Succ,Ts),bestf(Ts,Fl),`
+		  expand(P,t(N,Fl/G,Ts),Bound,Tree1,Solved,Sol);Solved=0).`
+    `expand(P,t(N,F/G,[T|Ts]),Bound,Tree1,Solved,Sol):-F=<Bound,bestf(Ts,BF),input(Bound,BF,Bound1),
+	expand([N|P],T,Bound1,Tl,Solved1,Sol),continue(P,t(N,F/G,[Tl|Ts]),Bound,Tree1,Solved1,Solved,Sol).`
+    `expand(_,t(_,_,[]),_,_,never,_):-!.`
+    `expand(_,Tree,Bound,Tree,no,_):-f(Tree,F),F>Bound.`
 
 
 The dynamic data exchange (DDE) feature within this software, in combination to the rules shown using best first search actively seeks vulnerabilities through port scans and communication protocols.  The principle factor of the software hinges upon the ability to monitor network communication based upon port access and network protocols. This comes from the use of “port” as a predication of several variables.
@@ -61,35 +61,35 @@ The dynamic data exchange (DDE) feature within this software, in combination to 
 
 The ability of the software to isolate useful forensic data along with data relevant to network defense is shown by output which comes from entering the request of “gather_args(X,Y).” in the prolog terminal. The option to trace calls of predicates and variables starts when the user enters “trace.” into the terminal. The following is the listed output from a trace that comes from the gather_args query:
 
-X = Y, Y = [] ;
-   Redo: (7) gather_args(_G8151722, _G8151723) ? Listinggather_args([], []).
-gather_args([+A|C], [B|D]) :- !,
-        unknown(port(A, B)),
-        gather_args(C, D).
-gather_args([A|B], [A|C]) :-
-        gather_args(B, C).
-gather_args(port(A), port(B)) :-
-        on_signal(A, B, _),
-        port(A),
-        port((B| A)).
-gather_args(file(D, E), G) :-
-        '$append'(A, [tuple('All files', *.*)], B),
-        A=..[chain|B],
-        current_prolog_flag(hwnd, F),
-        working_directory(C, C),
-        call(get(@display,
-                 win_file_name(D,
-                               A,
-                               E,
-                               directory:=C,
-                               owner:=F),
-                 G)).
-win_menu:gather_args([], []).
-win_menu:gather_args([+A|C], [B|D]) :- !,
-        gather_arg(A, B),
-        gather_args(C, D).
-win_menu:gather_args([A|B], [A|C]) :-
-        gather_args(B, C).
+> X = Y, Y = [] ;
+>    Redo: (7) gather_args(_G8151722, _G8151723) ? Listinggather_args([], []).
+> gather_args([+A|C], [B|D]) :- !,
+>         unknown(port(A, B)),
+>         gather_args(C, D).
+> gather_args([A|B], [A|C]) :-
+>         gather_args(B, C).
+> gather_args(port(A), port(B)) :-
+>         on_signal(A, B, _),
+>         port(A),
+>         port((B| A)).
+> gather_args(file(D, E), G) :-
+>         '$append'(A, [tuple('All files', *.*)], B),
+>         A=..[chain|B],
+>         current_prolog_flag(hwnd, F),
+>         working_directory(C, C),
+>         call(get(@display,
+>                  win_file_name(D,
+>                                A,
+>                                E,
+>                                directory:=C,
+>                                owner:=F),
+>                  G)).
+> win_menu:gather_args([], []).
+> win_menu:gather_args([+A|C], [B|D]) :- !,
+>         gather_arg(A, B),
+>         gather_args(C, D).
+> win_menu:gather_args([A|B], [A|C]) :-
+>         gather_args(B, C).
 
 The binding of T0 to [] is a signifier of both the ability to again structure lists from the scan as well as the capability to further refine the use of the best first search by restructuring the software. If required, the ability to set T0 to X from the output listed by the gather_args query, in addition to the [_S1] argument as a binding to a port, the hypothesis of the list resulting is of forensic information associated with that port.
 
