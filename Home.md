@@ -1,4 +1,4 @@
-# Overview of the Systems
+# Overview of the System
 Artificial intelligence applied to cyber security should not be a concern, as long as proper care is placed in writing and executing such an application.  The same can be said of any autonomous tool or application.  The use of the "intelligence" aspect in the form of an expert system assumes learning along with continued monitoring and decision making conducted by humans.
 
 An expert system (ES) relies on a knowledge based along with the ability to follow algorithms in "ïf-then" ruling structures to enable decision making at a level an expert in the field would decide upon.  This application maintains the rule structure and algorithms needed, but no knowledge base is provided, as the cyber security field is primarily seen as more of an "art" then science in that the context informs the decision made more than a set procedure to follow.  This application, which shall now be referred to simply as QUINE, uses the ruling structure developed by Ivan Bratko for detecting broken fuses in a substation.  The adaptation of this rule set is directly applied to network monitoring and cyclic port forensics.  Perhaps a predominant feature in any expert system is that it learns.  QUINE possess a feature to enable this in subsequent releases, and also create additions to the knowledge base deployed alongside the release.  Given the delicacy and potential for high-impact results in each decision made by practitioners of cyber security, it is strongly recommended not to let QUINE operate without a "hand at the helm" meaning a human should always be the final arbiter of an action proposed by QUINE.  
@@ -9,17 +9,17 @@ By equating the variable of “Vuln” for “vulnerable” to the argument or �
 
 The script for the facts in the knowledge base focus on ports and computers along with network protocols.
 
-`fact:device(input).`
-`fact:device(udp).`
-`fact:device(syn).`
-`fact:device(ipa).`
-`fact:device(port).`
-`fact:(connected(input,port)):-fact:(connected(port(2),computer2)).`
-`fact:(connected(port(3),computer)):-fact:(connected(port(4),computer)).`
-`parse:connected(syn,udp,ipa):-parse:connected(syn,udp,syn),input(syn,udp,ipa).`
-`parse:device(syn,udp,ipa).`
-`parse:device(defines,classification,port).`
-`parse:(output(classification(syn|X,udp|Y,ipa|Z))):-input(unknown(X,Y,Z)).`
+    `fact:device(input).`
+    `fact:device(udp).`
+    `fact:device(syn).`
+    `fact:device(ipa).`
+    `fact:device(port).`
+    `fact:(connected(input,port)):-fact:(connected(port(2),computer2)).`
+    `fact:(connected(port(3),computer)):-fact:(connected(port(4),computer)).`
+    `parse:connected(syn,udp,ipa):-parse:connected(syn,udp,syn),input(syn,udp,ipa).`
+    `parse:device(syn,udp,ipa).`
+    `parse:device(defines,classification,port).`
+    `parse:(output(classification(syn|X,udp|Y,ipa|Z))):-input(unknown(X,Y,Z)).`
 
 The best first search script has a modification to enable network monitoring upon completion, and therefore incorporates predicates for port scanning. The principle behind the best first search is that the search algorithms do not act traditionally but instead use approximations for the solution to allow faster calculations.
 
@@ -43,21 +43,21 @@ The best first search script has a modification to enable network monitoring upo
 
 The dynamic data exchange (DDE) feature within this software, in combination to the rules shown using best first search actively seeks vulnerabilities through port scans and communication protocols.  The principle factor of the software hinges upon the ability to monitor network communication based upon port access and network protocols. This comes from the use of “port” as a predication of several variables.
 
-`port(_) :-`
-	`strip_module(port((Module)--> Plain),Module,Plain),`
-	`Plain =.. [Vuln|Args],`
-	`gather_args(Args, Values),`
-	`Goal =.. [Vuln|Values],`
-	`Module:Goal,`
-	`port(port->close).`
-`port(close):-(rl_write_history(port)).`
-`port(classification(on_signal(Vuln|Scan,Vuln|Open,Open))):-(parse:output(Scan)).`
-`port(retractall(Vuln)):-port(Vuln).`
-`port(retractall(parse:parse(Vuln))):-port(Vuln).`
-`port(Open|Scan):-('$dde_execute'((port(_)),Scan,Open)).`
-`((port(Access;Open)):-('$dde_request'(((Access)),write([vulnerabilities]),(Open),(port(_))))).`
-`(((port(IP)) :-dde_current_connection((Scan|Vuln),Scan, Vuln),IP)).`
-`port((_,_)):-'$dde_disconnect'((_,_,_,_)).`
+    `port(_) :-`
+    `strip_module(port((Module)--> Plain),Module,Plain),`
+    `Plain =.. [Vuln|Args],`
+    `gather_args(Args, Values),`
+    `Goal =.. [Vuln|Values],`
+    `Module:Goal,`
+    `port(port->close).`
+    `port(close):-(rl_write_history(port)).`
+    `port(classification(on_signal(Vuln|Scan,Vuln|Open,Open))):-(parse:output(Scan)).`
+    `port(retractall(Vuln)):-port(Vuln).`
+    `port(retractall(parse:parse(Vuln))):-port(Vuln).`
+    `port(Open|Scan):-('$dde_execute'((port(_)),Scan,Open)).`
+    `((port(Access;Open)):-('$dde_request'(((Access)),write([vulnerabilities]),(Open),(port(_))))).`
+    `(((port(IP)) :-dde_current_connection((Scan|Vuln),Scan, Vuln),IP)).`
+    `port((_,_)):-'$dde_disconnect'((_,_,_,_)).`
 
 The ability of the software to isolate useful forensic data along with data relevant to network defense is shown by output which comes from entering the request of “gather_args(X,Y).” in the prolog terminal. The option to trace calls of predicates and variables starts when the user enters “trace.” into the terminal. The following is the listed output from a trace that comes from the gather_args query:
 
@@ -95,15 +95,15 @@ The binding of T0 to [] is a signifier of both the ability to again structure li
 
 The principle behind the infinitely recursive prime lattice structure is a distance function between prime number locations on a natural number line, upon a modified natural number line. The traditional natural number line is a single line where each natural number has an equidistant position.
 
-`matrix(node(A,B,C),edge([_]),bestf([],9999)):-matrix((node(A,B,C;d(_))),port(A),input(A)).`
-`matrix(Line,Node,Distance):-edge(Line|Node+Distance).`
-`matrix(A|Node_x;(B|Node1,(C|Node3)):-edge(A|Node1),edge(B|Node3), edge(C|Node_x)).`
-`node(d([prime+1=prime])).`
-`node(d([prime+2=prime])).`
-`node(d([prime+1=prime])).`
-`edge(X,Y):-(matrix(lattice,([])|X,Y)).`
-`edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).`
-`edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).`
+    `matrix(node(A,B,C),edge([_]),bestf([],9999)):-matrix((node(A,B,C;d(_))),port(A),input(A)).`
+    `matrix(Line,Node,Distance):-edge(Line|Node+Distance).`
+    `matrix(A|Node_x;(B|Node1,(C|Node3)):-edge(A|Node1),edge(B|Node3), edge(C|Node_x)).`
+    `node(d([prime+1=prime])).`
+    `node(d([prime+2=prime])).`
+    `node(d([prime+1=prime])).`
+    `edge(X,Y):-(matrix(lattice,([])|X,Y)).`
+    `edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).`
+    `edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).`
 
 ## Why call it ""QUINE?"
 
