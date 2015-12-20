@@ -106,7 +106,6 @@ The principle behind the infinitely recursive prime lattice structure is a dista
     `edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).`
     `edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).`
 
-![Prolog Graphical Debugging of QUINE](http://digi53k.blogspot.com/2015/12/prolog-images-from-quine.html)
 
 ## Why call it ""QUINE?"
 
