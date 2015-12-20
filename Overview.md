@@ -1,4 +1,4 @@
-# Overview of the System
+# The System
 Artificial intelligence applied to cyber security should not be a concern, as long as proper care is placed in writing and executing such an application.  The same can be said of any autonomous tool or application.  The use of the "intelligence" aspect in the form of an expert system assumes learning along with continued monitoring and decision making conducted by humans.
 
 An expert system (ES) relies on a knowledge based along with the ability to follow algorithms in "ïf-then" ruling structures to enable decision making at a level an expert in the field would decide upon.  This application maintains the rule structure and algorithms needed, but no knowledge base is provided, as the cyber security field is primarily seen as more of an "art" then science in that the context informs the decision made more than a set procedure to follow.  This application, which shall now be referred to simply as QUINE, uses the ruling structure developed by Ivan Bratko for detecting broken fuses in a substation.  The adaptation of this rule set is directly applied to network monitoring and cyclic port forensics.  Perhaps a predominant feature in any expert system is that it learns.  QUINE possess a feature to enable this in subsequent releases, and also create additions to the knowledge base deployed alongside the release.  Given the delicacy and potential for high-impact results in each decision made by practitioners of cyber security, it is strongly recommended not to let QUINE operate without a "hand at the helm" meaning a human should always be the final arbiter of an action proposed by QUINE.  
@@ -20,6 +20,7 @@ The script for the facts in the knowledge base focus on ports and computers alon
     `parse:device(syn,udp,ipa).`
     `parse:device(defines,classification,port).`
     `parse:(output(classification(syn|X,udp|Y,ipa|Z))):-input(unknown(X,Y,Z)).`
+
 
 The best first search script has a modification to enable network monitoring upon completion, and therefore incorporates predicates for port scanning. The principle behind the best first search is that the search algorithms do not act traditionally but instead use approximations for the solution to allow faster calculations.
 
@@ -104,6 +105,8 @@ The principle behind the infinitely recursive prime lattice structure is a dista
     `edge(X,Y):-(matrix(lattice,([])|X,Y)).`
     `edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).`
     `edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).`
+
+![Prolog Graphical Debugging of QUINE](http://digi53k.blogspot.com/2015/12/prolog-images-from-quine.html)
 
 ## Why call it ""QUINE?"
 
