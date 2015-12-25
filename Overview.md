@@ -14,17 +14,17 @@ By equating the variable of “Vuln” for “vulnerable” to the argument or �
 
 The script for the facts in the knowledge base focus on ports and computers along with network protocols.
 
-    `fact:device(input).`
-    `fact:device(udp).`
-    `fact:device(syn).`
-    `fact:device(ipa).`
-    `fact:device(port).`
-    `fact:(connected(input,port)):-fact:(connected(port(2),computer2)).`
-    `fact:(connected(port(3),computer)):-fact:(connected(port(4),computer)).`
-    `parse:connected(syn,udp,ipa):-parse:connected(syn,udp,syn),input(syn,udp,ipa).`
-    `parse:device(syn,udp,ipa).`
-    `parse:device(defines,classification,port).`
-    `parse:(output(classification(syn|X,udp|Y,ipa|Z))):-input(unknown(X,Y,Z)).`
+    fact:device(input).
+    fact:device(udp).
+    fact:device(syn).
+    fact:device(ipa).
+    fact:device(port).
+    fact:(connected(input,port)):-fact:(connected(port(2),computer2)).
+    fact:(connected(port(3),computer)):-fact:(connected(port(4),computer)).
+    parse:connected(syn,udp,ipa):-parse:connected(syn,udp,syn),input(syn,udp,ipa).
+    parse:device(syn,udp,ipa).
+    parse:device(defines,classification,port).
+    parse:(output(classification(syn|X,udp|Y,ipa|Z))):-input(unknown(X,Y,Z)).
 
 
 The best first search script has a modification to enable network monitoring upon completion, and therefore incorporates predicates for port scanning. The principle behind the best first search is that the search algorithms do not act traditionally but instead use approximations for the solution to allow faster calculations.
