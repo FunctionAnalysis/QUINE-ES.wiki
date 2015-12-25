@@ -104,15 +104,15 @@ The binding of T0 to [] is a signifier of both the ability to again structure li
 
 The principle behind the infinitely recursive prime lattice structure is a distance function between prime number locations on a natural number line, upon a modified natural number line. The traditional natural number line is a single line where each natural number has an equidistant position.
 
-    `matrix(node(A,B,C),edge([_]),bestf([],9999)):-matrix((node(A,B,C;d(_))),port(A),input(A)).`
-    `matrix(Line,Node,Distance):-edge(Line|Node+Distance).`
-    `matrix(A|Node_x;(B|Node1,(C|Node3)):-edge(A|Node1),edge(B|Node3), edge(C|Node_x)).`
-    `node(d([prime+1=prime])).`
-    `node(d([prime+2=prime])).`
-    `node(d([prime+1=prime])).`
-    `edge(X,Y):-(matrix(lattice,([])|X,Y)).`
-    `edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).`
-    `edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).`
+    matrix(node(A,B,C),edge([_]),bestf([],9999)):-matrix((node(A,B,C;d(_))),port(A),input(A)).
+    matrix(Line,Node,Distance):-edge(Line|Node+Distance).
+    matrix(A|Node_x;(B|Node1,(C|Node3)):-edge(A|Node1),edge(B|Node3), edge(C|Node_x)).
+    node(d([prime+1=prime])).
+    node(d([prime+2=prime])).
+    node(d([prime+1=prime])).
+    edge(X,Y):-(matrix(lattice,([])|X,Y)).
+    edge([Node1,Node2];[(C;Node3)],[_]):-matrix(Node1|_,Node2|C,Node3).
+    edge([A,B];[B,C];[C,B]):-node(3),edge([A,B,C]),distance((node + edge =Distance)),matrix(edge,node,Distance).
 
 
 ## Why call it ""QUINE?"
