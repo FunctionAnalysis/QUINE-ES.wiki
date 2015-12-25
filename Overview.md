@@ -30,21 +30,21 @@ The script for the facts in the knowledge base focus on ports and computers alon
 The best first search script has a modification to enable network monitoring upon completion, and therefore incorporates predicates for port scanning. The principle behind the best first search is that the search algorithms do not act traditionally but instead use approximations for the solution to allow faster calculations.
 
 
-    `bagof(syn/ipa).`
-    `goal(_):-goal(n).`
-    `bestf(Vuln,Solution):-expand(Vuln,l(Vuln,0/0),9999,_,yes,Solution).`
-    `bestf([T|_],F):-f(T,F).`
-    `bestf([],9999).`
-    `expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
-    `expand(P,Tree,Bound,Tree1,Solved,Solution):-port(P),port(Tree|Bound|Tree1;Solved|Solution).`
-    `expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).`
-    `expand(P,l(N,F/G),Bound,Tree1,Solved,Sol):-F=<Bound,(bagof(M/C),(s(N,M,C) ,
-    port(Member|Vuln),(~(Member|Vuln)->[M,P],Succ)),!,succlist(G,Succ,Ts),bestf(Ts,Fl),`
-		  expand(P,t(N,Fl/G,Ts),Bound,Tree1,Solved,Sol);Solved=0).`
-    `expand(P,t(N,F/G,[T|Ts]),Bound,Tree1,Solved,Sol):-F=<Bound,bestf(Ts,BF),input(Bound,BF,Bound1),
-	expand([N|P],T,Bound1,Tl,Solved1,Sol),continue(P,t(N,F/G,[Tl|Ts]),Bound,Tree1,Solved1,Solved,Sol).`
-    `expand(_,t(_,_,[]),_,_,never,_):-!.`
-    `expand(_,Tree,Bound,Tree,no,_):-f(Tree,F),F>Bound.`
+    bagof(syn/ipa).
+    goal(_):-goal(n).
+    bestf(Vuln,Solution):-expand(Vuln,l(Vuln,0/0),9999,_,yes,Solution).
+    bestf([T|_],F):-f(T,F).
+    bestf([],9999).
+    expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).
+    expand(P,Tree,Bound,Tree1,Solved,Solution):-port(P),port(Tree|Bound|Tree1;Solved|Solution).
+    expand(P,l(N,_),_,_,yes,[N|P]):-goal(N).
+    expand(P,l(N,F/G),Bound,Tree1,Solved,Sol):-F=<Bound,(bagof(M/C),(s(N,M,C) ,
+    port(Member|Vuln),(~(Member|Vuln)->[M,P],Succ)),!,succlist(G,Succ,Ts),bestf(Ts,Fl),
+		  expand(P,t(N,Fl/G,Ts),Bound,Tree1,Solved,Sol);Solved=0).
+    expand(P,t(N,F/G,[T|Ts]),Bound,Tree1,Solved,Sol):-F=<Bound,bestf(Ts,BF),input(Bound,BF,Bound1),
+	expand([N|P],T,Bound1,Tl,Solved1,Sol),continue(P,t(N,F/G,[Tl|Ts]),Bound,Tree1,Solved1,Solved,Sol).
+    expand(_,t(_,_,[]),_,_,never,_):-!.
+    expand(_,Tree,Bound,Tree,no,_):-f(Tree,F),F>Bound.
 
 ![Port Argument](http://4.bp.blogspot.com/-c_U0HhSEibI/VnZLPC8XoZI/AAAAAAAAFJw/w1ZYwpENFh8/s1600/cyclic%2Bport%2Banalysis.png)
 
@@ -52,21 +52,21 @@ The best first search script has a modification to enable network monitoring upo
 
 The dynamic data exchange (DDE) feature within this software, in combination to the rules shown using best first search actively seeks vulnerabilities through port scans and communication protocols.  The principle factor of the software hinges upon the ability to monitor network communication based upon port access and network protocols. This comes from the use of “port” as a predication of several variables.
 
-    `port(_) :-`
-    `strip_module(port((Module)--> Plain),Module,Plain),`
-    `Plain =.. [Vuln|Args],`
-    `gather_args(Args, Values),`
-    `Goal =.. [Vuln|Values],`
-    `Module:Goal,`
-    `port(port->close).`
-    `port(close):-(rl_write_history(port)).`
-    `port(classification(on_signal(Vuln|Scan,Vuln|Open,Open))):-(parse:output(Scan)).`
-    `port(retractall(Vuln)):-port(Vuln).`
-    `port(retractall(parse:parse(Vuln))):-port(Vuln).`
-    `port(Open|Scan):-('$dde_execute'((port(_)),Scan,Open)).`
-    `((port(Access;Open)):-('$dde_request'(((Access)),write([vulnerabilities]),(Open),(port(_))))).`
-    `(((port(IP)) :-dde_current_connection((Scan|Vuln),Scan, Vuln),IP)).`
-    `port((_,_)):-'$dde_disconnect'((_,_,_,_)).`
+    port(_) :-
+    strip_module(port((Module)--> Plain),Module,Plain),
+    Plain =.. [Vuln|Args],
+    gather_args(Args, Values),
+    Goal =.. [Vuln|Values],
+    Module:Goal,
+    port(port->close).
+    port(close):-(rl_write_history(port)).
+    port(classification(on_signal(Vuln|Scan,Vuln|Open,Open))):-(parse:output(Scan)).
+    port(retractall(Vuln)):-port(Vuln).
+    port(retractall(parse:parse(Vuln))):-port(Vuln).
+    port(Open|Scan):-('$dde_execute'((port(_)),Scan,Open)).
+    ((port(Access;Open)):-('$dde_request'(((Access)),write([vulnerabilities]),(Open),(port(_))))).
+    (((port(IP)) :-dde_current_connection((Scan|Vuln),Scan, Vuln),IP)).
+    port((_,_)):-'$dde_disconnect'((_,_,_,_)).
 
 The ability of the software to isolate useful forensic data along with data relevant to network defense is shown by output which comes from entering the request of “gather_args(X,Y).” in the prolog terminal. The option to trace calls of predicates and variables starts when the user enters “trace.” into the terminal. The following is the listed output from a trace that comes from the gather_args query:
 
